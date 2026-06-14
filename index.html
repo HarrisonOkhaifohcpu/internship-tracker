@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text y='72' x='50' text-anchor='middle' font-size='60'>💼</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Internship Tracker</p>
+          <h1>Track every application like a serious candidate.</h1>
+          <p class="hero-copy">
+            A polished dashboard for organising internship applications, tracking progress,
+            and keeping momentum during recruiting season.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span class="pulse"></span>
+          Saved locally in your browser
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Dashboard summary">
+        <article class="stat-card">
+          <p>Applications</p>
+          <h2 id="applicationsCount">0</h2>
+        </article>
+        <article class="stat-card">
+          <p>Active Pipeline</p>
+          <h2 id="activeCount">0</h2>
+        </article>
+        <article class="stat-card">
+          <p>Interviews</p>
+          <h2 id="interviewsCount">0</h2>
+        </article>
+        <article class="stat-card accent">
+          <p>Offers</p>
+          <h2 id="offersCount">0</h2>
+        </article>
+        <article class="stat-card danger">
+          <p>Rejected</p>
+          <h2 id="rejectedCount">0</h2>
+        </article>
+      </section>
+
+      <section class="insights-bar" aria-label="Recruiting insights">
+        <div class="insight-chip">
+          <span class="insight-label">Most recent</span>
+          <strong id="recentApplication">No applications yet</strong>
+        </div>
+        <div class="insight-chip">
+          <span class="insight-label">Top status</span>
+          <strong id="topStatus">No data</strong>
+        </div>
+        <div class="insight-chip">
+          <span class="insight-label">Offer rate</span>
+          <strong id="offerRate">0%</strong>
+          <span class="insight-sub">offers ÷ total applications</span>
+        </div>
+      </section>
+
+      <main class="main-grid">
+
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <h3>Add Application</h3>
+            <p>Keep every opportunity organised in one place.</p>
+          </div>
+
+          <form id="applicationForm" class="application-form" novalidate>
+
+            <label>
+              Company
+              <input type="text" id="company" placeholder="e.g. Google" autocomplete="off" autofocus required />
+            </label>
+
+            <label>
+              Role
+              <input type="text" id="role" placeholder="e.g. Software Engineering Intern" autocomplete="off" required />
+            </label>
+
+            <label>
+              Date Applied
+              <input type="date" id="dateApplied" required />
+            </label>
+
+            <label>
+              Status
+              <select id="status" required>
+                <option value="Watchlist">Watchlist</option>
+                <option value="Applied" selected>Applied</option>
+                <option value="Online Assessment">Online Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Assessment Centre">Assessment Centre</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Withdrawn">Withdrawn</option>
+              </select>
+            </label>
+
+            <label>
+              Deadline <span class="field-optional">Optional</span>
+              <input type="date" id="deadline" />
+            </label>
+
+            <label>
+              Notes <span class="field-optional">Optional</span>
+              <textarea
+                id="notes"
+                rows="4"
+                maxlength="240"
+                placeholder="e.g. Applied via careers site, referral submitted, OA due Friday"
+              ></textarea>
+            </label>
+
+            <p class="form-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit quickly</p>
+
+            <button type="submit" class="primary-btn">Add Application</button>
+          </form>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="panel-heading list-heading">
+            <div>
+              <h3>Your Applications</h3>
+              <p>Search, filter, sort, export, and update progress.</p>
+            </div>
+            <span id="listMeta" class="list-meta">0 entries</span>
+          </div>
+
+          <div class="toolbar">
+            <label class="toolbar-field search-field">
+              <span>Search</span>
+              <input type="search" id="searchInput" placeholder="Search company or role" />
+            </label>
+            <label class="toolbar-field">
+              <span>Status</span>
+              <select id="statusFilter">
+                <option value="All">All statuses</option>
+                <option value="Watchlist">Watchlist</option>
+                <option value="Applied">Applied</option>
+                <option value="Online Assessment">Online Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Assessment Centre">Assessment Centre</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Withdrawn">Withdrawn</option>
+              </select>
+            </label>
+            <label class="toolbar-field">
+              <span>Sort</span>
+              <select id="sortBy">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="company">Company A–Z</option>
+                <option value="status">Status</option>
+                <option value="deadline">Deadline soonest</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button id="exportCsvBtn" class="secondary-btn" type="button">Export CSV</button>
+            <button id="clearAllBtn" class="ghost-btn" type="button">Clear All</button>
+          </div>
+
+          <div id="applicationsList" class="applications-list" role="list"></div>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon" id="emptyIcon">📋</div>
+            <h4 id="emptyTitle">No applications yet</h4>
+            <p id="emptyMessage">Add your first internship application to start building momentum.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <template id="applicationCardTemplate">
+      <article class="application-card" role="listitem">
+        <div class="card-top-row">
+          <div>
+            <h4 class="company-name"></h4>
+            <p class="role-name"></p>
+          </div>
+          <span class="status-badge"></span>
+        </div>
+
+        <div class="card-middle-row">
+          <p class="date-text"></p>
+          <p class="days-text"></p>
+        </div>
+
+        <div class="progress-pipeline">
+          <div class="pipeline-track">
+            <div class="pipeline-step" data-stage="Watchlist"><span>Watchlist</span></div>
+            <div class="pipeline-step" data-stage="Applied"><span>Applied</span></div>
+            <div class="pipeline-step" data-stage="Online Assessment"><span>OA</span></div>
+            <div class="pipeline-step" data-stage="Interview"><span>Interview</span></div>
+            <div class="pipeline-step" data-stage="Assessment Centre"><span>AC</span></div>
+            <div class="pipeline-step" data-stage="Offer"><span>Offer</span></div>
+          </div>
+        </div>
+
+        <p class="deadline-text" hidden></p>
+        <p class="notes-text" hidden></p>
+
+        <div class="card-footer-row">
+          <label class="inline-status-field">
+            <span>Update status</span>
+            <select class="status-select">
+              <option value="Watchlist">Watchlist</option>
+              <option value="Applied">Applied</option>
+              <option value="Online Assessment">Online Assessment</option>
+              <option value="Interview">Interview</option>
+              <option value="Assessment Centre">Assessment Centre</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Withdrawn">Withdrawn</option>
+            </select>
+          </label>
+          <div class="card-actions">
+            <button class="edit-btn" type="button">Edit</button>
+            <button class="delete-btn" type="button">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
